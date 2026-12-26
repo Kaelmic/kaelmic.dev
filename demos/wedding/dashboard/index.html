@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#654381">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Demo dashboard · Alex &amp; Jamie</title>
+  <link href="../fonts.css" rel="stylesheet">
+  <link href="admin.css" rel="stylesheet">
+  <link href="dashboard.css" rel="stylesheet">
+  <script src="../demo-store.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Dashboard navigation">
+      <div class="brand"><span class="monogram small" aria-hidden="true">A&amp;J</span><span class="brand-text"><strong>Alex &amp; Jamie</strong><small>Demo dashboard</small></span></div>
+      <nav aria-label="Sections"><a class="nav-link" data-section="overview" href="#overview">Overview</a><a class="nav-link" data-section="replies" href="#replies">Guest replies</a><a class="nav-link" data-section="messages" href="#messages">Messages</a></nav>
+      <div class="sidebar-foot"><p class="who">Fictional guests. Browser-only data.</p><a class="btn sidebar-btn" href="../" target="_blank" rel="noopener noreferrer">Open guest album</a><button class="btn sidebar-btn" type="button" data-reset>Reset demo data</button></div>
+    </aside>
+    <div class="content">
+      <header class="dashboard-mobile"><strong>Alex &amp; Jamie · Demo</strong><nav aria-label="Mobile sections"><a data-section="overview" href="#overview">Overview</a><a data-section="replies" href="#replies">Guest replies</a><a data-section="messages" href="#messages">Messages</a></nav><div class="btn-row"><a class="btn sm" href="../" target="_blank" rel="noopener noreferrer">Guest album</a><button class="btn sm" type="button" data-reset>Reset demo</button></div></header>
+      <p class="banner">This is a demo. All guests are fictional. Replies and message changes stay in this browser.</p>
+      <p class="muted small">Try replying as Sam Taylor in the guest album, then return here. On a static host, both views update automatically when opened in the same browser. Local file previews may need a refresh.</p>
+      <p id="status" class="notice" role="status" hidden></p>
+      <main id="main" tabindex="-1"><div id="view"></div></main>
+    </div>
+  </div>
+  <dialog id="replyDialog" aria-labelledby="replyTitle"><div class="dlg-body"><h2 id="replyTitle"></h2><div id="replyDetails"></div><div class="dlg-actions"><button class="btn" id="closeReply" type="button">Close</button></div></div></dialog>
+  <noscript><p>This demo dashboard needs JavaScript.</p></noscript>
+</body>
+</html>
