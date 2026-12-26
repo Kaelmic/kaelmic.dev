@@ -1806,6 +1806,23 @@ dialog[open]::backdrop { opacity: 1 }
   margin-top: 0;
 }
 
+/* Match the sticky header's height */
+html {
+  scroll-padding-top: 87px;
+}
+
 section[id] {
-  scroll-margin-top: 100px;
+  scroll-margin-top: 0;
+}
+
+/* Reduce the space between the header and section content */
+.work-section,
+.about {
+  padding-top: 24px;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
 }
