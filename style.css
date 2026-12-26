@@ -1805,3 +1805,7 @@ dialog[open]::backdrop { opacity: 1 }
 .project-grid .compact .project-copy > .project-actions {
   margin-top: 0;
 }
+
+section[id] {
+  scroll-margin-top: 100px;
+}
