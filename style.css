@@ -1826,3 +1826,12 @@ section[id] {
     scroll-padding-top: 76px;
   }
 }
+/* Phones: the wedding screenshots fill their frames */
+@media(max-width:760px) {
+  .project-art.wedding-screenshots { grid-template-columns: 146px minmax(0, 1fr) }
+  .wedding-screenshots .screenshot-button img { width: 100%; height: 100%; object-fit: cover }
+  .wedding-screenshots .dashboard-shot img { object-position: left top; transform-origin: left top }
+}
+@media(max-width:360px) {
+  .project-art.wedding-screenshots { grid-template-columns: 118px minmax(0, 1fr) }
+}
