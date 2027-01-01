@@ -1,196 +1,89 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Michael Jerome — IT support professional in Malta, building websites and web applications and working toward a junior developer role.">
-  <meta name="theme-color" content="#fafbfc">
-  <meta property="og:title" content="Michael Jerome · MJ.dev">
-  <meta property="og:description"
-    content="IT support in Malta, working toward a junior developer role. Here is what I have built.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dev.jdelmero.com/">
-  <meta property="og:image" content="https://dev.jdelmero.com/images/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Michael Jerome, IT support, looking for a first junior developer role.">
-  <meta name="twitter:card" content="summary_large_image">
-  <script>
-    let theme; try { theme = localStorage.getItem('mj-theme'); } catch { }
-    if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
-  </script>
-  <title>Michael Jerome · MJ.dev</title>
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d4dff'/%3E%3Ctext x='8' y='44' font-family='monospace' font-size='30' font-weight='bold' fill='white'%3Emj%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Jerome - Development portfolio</title>
+<meta name="description" content="Websites and software by Michael Jerome, a technical support officer based in Malta.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="images/favicon.png" type="image/x-icon">
 </head>
+<body id="top">
+<header>
+  <a class="mark" href="#top" aria-label="Michael Jerome, back to top">mj<span>.dev</span></a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://dev.jdelmero.com/assets/cv/Michael%20Jerome%20Alcalde%20CV.pdf" download>CV</a></nav>
+</header>
+<section id="journey" aria-label="Featured project gallery">
+ <div id="view">
+  <div id="boot" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="glow"></div>
 
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="wordmark" href="#" aria-label="MJ.dev home">mj<span>.dev</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-        <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z" />
-      </svg></button>
-  </header>
-  <main id="main">
-    <section class="hero wrap" aria-labelledby="intro-title">
-      <h1 id="intro-title">Michael Jerome</h1>
-      <div class="hero-details">
-        <p class="intro">I work in IT support and enjoy turning ideas into websites and web apps.</p>
-        <p class="intro">I’m looking for my first junior developer role. Below are a few things I’ve built so far.</p>
-      </div>
-      <p class="hero-links">
-        <!--<a class="intro-link" href="#work">See my work</a>-->
-        <!-- <a class="intro-link" href="mailto:kaelmic.dev@gmail.com">Email me</a> -->
-        <a class="intro-link" href="assets/cv/Michael Jerome Alcalde CV.pdf" download>Download my CV</a>
-        <a class="intro-link" href="https://github.com/kaelmic" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    </section>
+  <div id="intro">
+  <h1>I'm <em>Michael.</em></h1>
+  <p class="tagline">THINK / CODE / BUILD</p>
+  </div>
 
-    <section class="work-section" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <h2 id="work-title">Selected work</h2>
-          </div>
-        </div>
-        <article class="project featured">
-          <div class="project-art screenshot-preview studio-preview"><button class="screenshot-button " type="button"
-              data-screenshot="images/primeridgestudios.jpg" data-caption="PrimeRidge Studios"
-              aria-label="View PrimeRidge Studios screenshot"><img src="images/primeridgestudios.jpg"
-                alt="PrimeRidge Studios homepage with the heading Business, made easier." width="1909" height="951"
-                loading="lazy" decoding="async"><span class="screenshot-caption">PrimeRidge Studios</span></button>
-          </div>
-          <div class="project-copy">
-            <h3>PrimeRidge Studios</h3>
-            <p>A home for my website and system projects. Building it helped me think through page structure, mobile
-              layouts, and how to explain my work clearly.</p>
-            <p class="tech">Responsive design, HTML, CSS</p>
-            <div class="project-actions"><button class="text-link" data-project="ridge">About this project</button><a
-                class="text-link secondary" href="https://primeridgestudios.com" target="_blank"
-                rel="noopener noreferrer">Visit website</a></div>
-          </div>
-        </article>
-        <div class="project-grid">
-          <article class="project compact">
-            <div class="project-art screenshot-preview auto-preview"><button class="screenshot-button " type="button"
-                data-screenshot="images/jdauto-gallery.webp" data-caption="JD Auto"
-                aria-label="View JD Auto screenshot"><img src="images/jdauto-gallery.webp"
-                  alt="JD Auto detailing website homepage with a black BMW and service navigation." width="1905"
-                  height="929" loading="lazy" decoding="async"><span class="screenshot-caption">JD Auto</span></button>
-            </div>
-            <div class="project-copy">
-              <h3>JD Auto</h3>
-              <p>A responsive website concept for a car detailing studio, with sections for services, a photo gallery, and contact details. I used a dark layout to put the cars and detailing work first, with clear navigation that makes it easy to browse and get in touch.</p>
-              <p class="tech">HTML, CSS, JavaScript</p>
-              <div class="project-actions"><button class="text-link" type="button" data-project="jdauto">About this project</button><a class="text-link secondary" href="http://jdauto.primeridgestudios.com/"
-                  target="_blank" rel="noopener noreferrer">Visit website</a></div>
-            </div>
-          </article>
-          <article class="project compact">
-            <div class="project-art screenshot-preview wedding-screenshots"><button
-                class="screenshot-button invitation-shot" type="button" data-screenshot="images/rsvp-home.JPG"
-                data-caption="Guest album" aria-label="View Guest album screenshot"><img src="images/rsvp-home.JPG"
-                  alt="Fictional Alex and Jamie wedding invitation in the guest album." width="556" height="897"
-                  loading="lazy" decoding="async"><span class="screenshot-caption">Guest album</span></button><button
-                class="screenshot-button dashboard-shot" type="button" data-screenshot="images/rsvp-dashboard.webp"
-                data-caption="Demo dashboard" aria-label="View Demo dashboard screenshot"><img
-                  src="images/rsvp-dashboard.webp" alt="Wedding demo dashboard with fictional RSVP counts and messages."
-                  width="1920" height="951" loading="lazy" decoding="async"><span class="screenshot-caption">Demo
-                  dashboard</span></button></div>
-            <div class="project-copy">
-              <h3>Wedding RSVP</h3>
-              <p>A personal invitation link for each guest. An album-style invitation on their phone. One dashboard for
-                the couple to keep track of replies and messages.</p>
-              <p class="project-note">This demo uses fictional details. Replies stay in your browser.</p>
-              <p class="tech">JavaScript, Supabase, HTML, CSS</p>
-              <div class="project-actions"><button class="text-link" data-project="wedding">About this
-                  project</button><a class="text-link secondary" href="demos/wedding/" target="_blank"
-                  rel="noopener noreferrer">Guest demo</a><a class="text-link secondary" href="demos/wedding/dashboard/"
-                  target="_blank" rel="noopener noreferrer">Dashboard demo</a></div>
-            </div>
-          </article>
-        </div>
-        <p class="preview-note">Click a screenshot to view it larger.</p>
-      </div>
-    </section>
+  <div id="sides"><p>Technical Support Officer<br>based in Malta.</p><p>Looking for my first<br>junior developer role.</p></div>
+  <div id="detail" hidden>
+   <div class="caption"><h2 id="name"></h2><a id="open">View project</a></div>
+   <div class="controls"><button id="prev" aria-label="Previous project">Prev</button><button id="next" aria-label="Next project">Next</button></div>
+  </div>
+  <div id="bar"><small>Michael Jerome &nbsp; / &nbsp; Malta</small><button id="enter">Enter gallery</button><button id="pause">Ⅱ &nbsp; Pause</button></div>
+ </div>
+</section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title">
-      <div class="about-main">
-        <h2 id="about-title">A little about me</h2>
-        <p>I work as a Technical Support Officer in Malta. Most of my day involves application support, SQL queries, and
-          testing fixes.</p>
-        <p>I’ve been building my own web projects alongside work. I enjoy seeing an idea turn into something I can
-          actually use, then going back to improve it.</p>
-        <p>Development is where I want to take my career. I’m also open to system administration roles that build on
-          what I already do.</p>
-      </div>
-      <div class="about-details">
-        <div class="detail-block">
-          <h3>Working with</h3>
-          <dl class="skills">
-            <div>
-              <dt>Web</dt>
-              <dd>HTML, CSS, JavaScript</dd>
-            </div>
-            <div>
-              <dt>Data</dt>
-              <dd>SQL, SQL Server, Supabase</dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>GitHub, SSMS</dd>
-            </div>
-            <div>
-              <dt>At work</dt>
-              <dd>Application support, troubleshooting, UAT</dd>
-            </div>
-          </dl>
-        </div>
-        <div class="detail-block learning">
-          <h3>Currently learning</h3>
-          <p>freeCodeCamp Full Stack Development<br><span class="muted">My current focus.</span></p>
-        </div>
-        <div class="detail-block">
-          <h3>Background</h3>
-          <p>College studies (not completed)<br><span class="muted">STI College – Taft</span></p>
-          <p>Award in Web Design<br><span class="muted">Completed December 2026</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">Get in touch</h2>
-          <p>Have a role in mind or a question about my projects?<br>I’d be happy to hear from you.</p>
-        </div>
-        <div class="contact-links" id="contact-links"><button class="contact-email" type="button"
-            data-email="kaelmic.dev@gmail.com"><span aria-live="polite">Email: kaelmic.dev@gmail.com</span></button><span
-            class="copy-hint">click to copy email</span><a class="contact-github"
-            href="https://github.com/kaelmic" target="_blank" rel="noopener noreferrer">GitHub: kaelmic</a><a
-            class="intro-link contact-cv" href="assets/cv/Michael Jerome Alcalde CV.pdf" download>Download my CV</a></div>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap footer"><a class="wordmark" href="#" aria-label="Back to top">mj<span>.dev</span></a></footer>
-  <dialog id="screenshot-dialog" class="screenshot-dialog" aria-labelledby="screenshot-title">
-    <div class="screenshot-dialog-header">
-      <h2 id="screenshot-title">Project screenshot</h2><button class="screenshot-close" type="button"
-        aria-label="Close screenshot">✕</button>
-    </div><img id="screenshot-full" alt="">
-  </dialog>
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-header"><span></span><button class="close-dialog" aria-label="Close project notes">✕</button>
-    </div>
-    <div id="dialog-content"></div>
-  </dialog>
-</body>
-
-</html>
+<main id="work">
+ <div class="heading"><h2>Selected <em>work</em></h2><p>Open a preview to see it full size, or read the build notes for each project.</p></div>
+ <div id="list">
+ <article id="wedding">
+  <div class="shots pair"><button><img src="images/rsvp-dashboard.webp" alt="Wedding demo dashboard with sample RSVP counts"></button><button><img src="images/rsvp-home.JPG" alt="Alex and Jamie’s fictional wedding album"></button></div>
+  <div><small>Web application</small><h3>Wedding RSVP</h3>
+  <p>Guests open a personal link, swipe through an invitation and reply. The couple can check attendance and read messages in one dashboard.</p>
+  <p class="tech">JavaScript · Supabase · HTML · CSS</p>
+  <details><summary>Build notes</summary><div class="notes"><div><p>I wanted a guest to be able to change their mind without appearing twice on the list. I used personal invitation links so edits could update an existing reply. I also worked on how swiping between album pages interacts with scrolling on a phone.</p><p>The original app uses Supabase. Both public demos use fictional guests and store changes only in your browser.</p></div></div></details>
+  <div class="links"><a href="https://dev.jdelmero.com/demos/wedding/">Guest demo</a><a href="https://dev.jdelmero.com/demos/wedding/dashboard/">Dashboard demo</a></div></div>
+ </article>
+ <article id="ridge">
+  <div class="shots"><button><img src="images/primeridgestudios.jpg" alt="PrimeRidge Studios homepage"></button></div>
+  <div><small>Business website</small><h3>PrimeRidge Studios</h3>
+  <p>My studio website brings together service descriptions, project examples and a way to get in touch.</p>
+  <p class="tech">HTML · CSS · Responsive design</p>
+  <details><summary>Build notes</summary><div class="notes"><div><p>Writing my own service pages made me rethink the layout. I had to decide what someone needs to know first, which examples help explain a service and where to put the contact link on a small screen.</p></div></div></details>
+  <div class="links"><a href="https://primeridgestudios.com/">Visit website</a></div></div>
+ </article>
+ <article id="auto">
+  <div class="shots"><button><img src="images/jdauto-gallery.webp" alt="JD Auto detailing website with a black BMW"></button></div>
+  <div><small>Website concept</small><h3>JD Auto</h3>
+  <p>A five-page concept for a car detailing studio. Visitors can compare before-and-after photos, browse the gallery and find a service.</p>
+  <p class="tech">HTML · CSS · JavaScript</p>
+  <details><summary>Build notes</summary><div class="notes"><div><p>I built a comparison slider and a full-screen photo gallery in JavaScript. I kept the background dark so the reflections on the cars stand out and made the contact page accessible from every page.</p></div></div></details>
+  <div class="links"><a href="https://jdauto.primeridgestudios.com/">Visit website</a></div></div>
+ </article>
+ </div>
+ <section id="about">
+  <div class="signature" aria-hidden="true">
+   <svg viewBox="-260 -200 520 400" fill="none">
+   <defs><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#ffbb90"/><stop offset=".5" stop-color="#b35c3e"/><stop offset="1" stop-color="#ffc89b"/></linearGradient></defs>
+   <g stroke="url(#copper)" stroke-width=".9"><ellipse rx="207" ry="88.0" opacity="0.4" transform="rotate(-48.0)"/><ellipse rx="207" ry="89.35" opacity="0.41700000000000004" transform="rotate(-45.1)"/><ellipse rx="207" ry="90.7" opacity="0.43400000000000005" transform="rotate(-42.2)"/><ellipse rx="207" ry="92.05" opacity="0.451" transform="rotate(-39.3)"/><ellipse rx="207" ry="93.4" opacity="0.468" transform="rotate(-36.4)"/><ellipse rx="207" ry="94.75" opacity="0.48500000000000004" transform="rotate(-33.5)"/><ellipse rx="207" ry="96.1" opacity="0.502" transform="rotate(-30.6)"/><ellipse rx="207" ry="97.45" opacity="0.519" transform="rotate(-27.7)"/><ellipse rx="207" ry="98.8" opacity="0.536" transform="rotate(-24.8)"/><ellipse rx="207" ry="100.15" opacity="0.553" transform="rotate(-21.900000000000002)"/><ellipse rx="207" ry="101.5" opacity="0.5700000000000001" transform="rotate(-19.0)"/><ellipse rx="207" ry="102.85" opacity="0.587" transform="rotate(-16.1)"/><ellipse rx="207" ry="104.2" opacity="0.6040000000000001" transform="rotate(-13.200000000000003)"/><ellipse rx="207" ry="105.55" opacity="0.621" transform="rotate(-10.300000000000004)"/><ellipse rx="207" ry="106.9" opacity="0.638" transform="rotate(-7.399999999999999)"/><ellipse rx="207" ry="108.25" opacity="0.655" transform="rotate(-4.5)"/><ellipse rx="207" ry="109.6" opacity="0.672" transform="rotate(-1.6000000000000014)"/><ellipse rx="207" ry="110.95" opacity="0.6890000000000001" transform="rotate(1.2999999999999972)"/><ellipse rx="207" ry="112.3" opacity="0.7060000000000001" transform="rotate(4.199999999999996)"/><ellipse rx="207" ry="113.65" opacity="0.7230000000000001" transform="rotate(7.100000000000001)"/><ellipse rx="207" ry="115.0" opacity="0.74" transform="rotate(10.0)"/><ellipse rx="207" ry="116.35" opacity="0.7570000000000001" transform="rotate(12.899999999999999)"/><ellipse rx="207" ry="117.7" opacity="0.774" transform="rotate(15.799999999999997)"/><ellipse rx="207" ry="119.05" opacity="0.791" transform="rotate(18.700000000000003)"/><ellipse rx="207" ry="120.4" opacity="0.808" transform="rotate(21.599999999999994)"/><ellipse rx="207" ry="121.75" opacity="0.8250000000000001" transform="rotate(24.5)"/></g></svg>
+   <strong>mj<span>.dev</span></strong>
+  </div>
+  <div><h2>About <em>me</em></h2>
+  <p>I’m Michael Jerome, a Technical Support Officer in Malta. I support healthcare applications, investigate issues with SQL and test fixes before they reach users.</p>
+  <p>My favourite part of support is piecing together what happened. I’ll follow the steps a user took, check the records and try to reproduce the issue. I bring that same habit to the apps I build.</p>
+  <p>For my wedding RSVP project, I had to think about what happens when a guest changes their mind. I used personal links so they could update their reply without appearing twice on the guest list.</p>
+  <p>I’m looking for my first junior developer role, and I’m currently working through freeCodeCamp’s Full Stack Development curriculum.</p>
+  <h3>Working with</h3>
+  <dl><dt>Web</dt><dd>HTML, CSS, JavaScript</dd><dt>Data</dt><dd>SQL, SQL Server, Supabase</dd><dt>Tools</dt><dd>GitHub, SSMS</dd><dt>At work</dt><dd>Application support, troubleshooting and user acceptance testing</dd></dl>
+  <h3>Background</h3>
+  <dl><dt>College</dt><dd>STI College – Taft (studies not completed)</dd><dt>Web design</dt><dd>Award in Web Design, December 2026</dd></dl>
+  <div class="links"><a href="https://dev.jdelmero.com/assets/cv/Michael%20Jerome%20Alcalde%20CV.pdf" download>Download CV</a><a href="https://github.com/Kaelmic">GitHub</a></div>
+  </div></section>
+  <footer id="contact"><div class="contact-copy"><h2>Get in <em>touch</em></h2><p>Have a junior role in mind or a question about a project?</p></div>
+  <div class="contact-actions"><button type="button" id="copy" aria-describedby="feedback" aria-live="polite" aria-atomic="true"><span id="address">kaelmic.dev@gmail.com</span><span id="confirmation" aria-hidden="true">Copied</span></button><small id="feedback">Click email to copy</small><a href="#top">Back to top</a></div></footer>
+</main>
+<dialog aria-label="Project preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
+<script src="previews.js"></script>
+<script src="three.js"></script>
+<script src="script.js"></script>
+</body></html>
