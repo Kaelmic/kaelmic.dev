@@ -80,13 +80,16 @@ $('enter').onclick=()=>go(0);
 $('prev').onclick=()=>go(selected-1);
 $('next').onclick=()=>go(selected+1);
 function caption(i){
+ const changed=i!==selected;
  selected=i;
  const [n,t,d,id]=projects[i];
- $('name').textContent=n;$('open').href='#'+id;
+ $('name').textContent=n;$('blurb').textContent=d;$('open').href='#'+id;
  $('prev').setAttribute('aria-label',i?'Previous project':'Return to introduction');
  $('prev').textContent=i?'Prev':'Intro';
  $('next').textContent=i===2?'Work':'Next';
  $('next').setAttribute('aria-label',i===2?'All projects':'Next project');
+ if(changed&&!motion.matches)for(const id of ['name','open'])$(id).animate?.(
+  [{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
 }
 caption(0);
 function paint(w,h,draw){
@@ -100,7 +103,10 @@ async function artworks(){
  }));
  const tones=['#b796f1','#418acf','#ff6832'];
  const titles=['Wedding RSVP','PrimeRidge Studios','JD Auto'];
- const screens=Array.from({length:12},(_,i)=>paint(900,510,g=>{
+ const screens=[];
+ for(let i=0;i<12;i++){
+  await new Promise(requestAnimationFrame);
+  screens.push(paint(900,510,g=>{
   const id=i%3,accent=tones[id],image=imgs[[0,2,3][id]];
   const bg=g.createLinearGradient(0,0,810,510);bg.addColorStop(0,accent);bg.addColorStop(.85,'#11101b');
   g.fillStyle=bg;g.fillRect(0,0,900,510);
@@ -125,6 +131,7 @@ async function artworks(){
     g.drawImage(shot,0,(510-h)/2,900,h);
   }
  }));
+ }
  return {screens,images:imgs};
 }
 
@@ -197,7 +204,8 @@ function hologram(T,scene,texture,images){
  }));
  beam.position.y=.43;
  let active=-1,clock=0,previous=0;
- return (phase,rise,angle,aspect)=>{
+ const fade=plates.map((_,i)=>i===selected?1:0);
+ return (phase,rise,angle,aspect,dt)=>{
    const compact=1-smooth((aspect-.6)/.55);
    rig.visible=rise>0;
    rig.scale.setScalar(Math.max(.001,rise*(1-.46*compact*angle)));
@@ -210,11 +218,18 @@ function hologram(T,scene,texture,images){
    const yaw=a-.34*Math.sin(2*a)+.24*(1-compact);
    pivot.rotation.x=-Math.PI/2*(1-angle);
    pivot.position.y=1.28+.048*Math.sin(phase*1.5);
-   plates.forEach((face,i)=>{
-     face.visible=i===selected;
-     face.rotation.y=yaw;
+   let fading=false;
+   plates.forEach((card,i)=>{
+     const goal=i===selected?1:0;
+     fade[i]=motion.matches?goal:mix(fade[i],goal,1-Math.exp(-dt*9));
+     if(Math.abs(goal-fade[i])<.01)fade[i]=goal;else fading=true;
+     card.visible=fade[i]>0;
+     card.scale.setScalar(.92+.08*fade[i]);
+     for(const face of card.children)face.material.opacity=.95*fade[i];
+     if(goal)card.rotation.y=yaw;
    });
    beam.material.opacity=angle*(.6+.12*Math.sin(phase*2));
+   return fading;
  };
 }
 async function gallery(){
@@ -241,8 +256,8 @@ async function gallery(){
  const project=hologram(T,scene,texture,images);
  let elapsed=0,phase=0;
  let width,height,aspect,raf=0,spin=0,progress=0;
- let last=0;
- function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
+ let last=0,velocity=0,warm=false;
+ function schedule(){if(warm&&!raf)raf=requestAnimationFrame(draw)}
  function resize(){
   width=$('view').clientWidth;height=$('view').clientHeight;aspect=width/height;
   travel=Math.max(1,$('journey').offsetHeight-height);
@@ -260,10 +275,14 @@ async function gallery(){
    const t=motion.matches?3:elapsed;
    const target=motion.matches?0:clamp(scrollY/travel);
    if(t>1.16){
-     const delta=(target-progress)*(1-Math.exp(-dt*10));
-     const speed=progress<.46?.32:.75;
-     progress+=Math.sign(delta)*Math.min(Math.abs(delta),speed*dt);
-     if(Math.abs(target-progress)<.00025)progress=target;
+     // Critically damped spring: starts gently, settles gently, never overshoots much.
+     const ease=.28,limit=progress<.46?.45:.9;
+     const omega=2/ease,x=omega*dt,decay=1/(1+x+.48*x*x+.235*x*x*x);
+     const change=Math.max(-limit*ease,Math.min(progress-target,limit*ease));
+     const temp=(velocity+omega*change)*dt;
+     velocity=(velocity-omega*temp)*decay;
+     progress=clamp(progress-change+(change+temp)*decay);
+     if(Math.abs(target-progress)<.00025&&Math.abs(velocity)<.002){progress=target;velocity=0}
    }
    if(t>.61)$('boot').hidden=true;
    if(t>1.3 && !document.body.classList.contains('ready'))document.body.classList.add('ready');
@@ -281,7 +300,7 @@ async function gallery(){
    if(Math.round(tour)!==selected)caption(Math.round(tour));
    const rise=smooth((p-.025)/.126);
    floor.material.opacity=rise;
-   project(phase,rise,turn,aspect);
+   const fading=project(phase,rise,turn,aspect,dt);
    if(!paused&&!motion.matches&&p<.1)spin+=dt*.043;
    group.rotation.y=(spin-.18*(1-glow))*(1-zoom)+tour*step;
    for(const {panel,k,row} of panels){
@@ -299,12 +318,23 @@ async function gallery(){
    camera.position.set(0,.95+distance*Math.cos(angle),distance*Math.sin(angle));
    camera.lookAt(0,.95,0);
    renderer.render(scene,camera);
-   if(t<1.6||(!motion.matches&&!paused&&scrollY<travel+height)||progress!==target)schedule();
+   if(t<1.6||(!motion.matches&&!paused&&scrollY<travel+height)||progress!==target||fading)schedule();
  }
  $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▷ Play':'Ⅱ Pause';schedule()};
 
  resize();addEventListener('resize',resize);addEventListener('scroll',schedule,{passive:true});
  motion.addEventListener('change',resize);
+
+ // Warm up behind the spinner: upload one texture per frame, then compile the shaders.
+ // Starting the intro before this is done makes it freeze and jump.
+ const nextFrame=()=>new Promise(requestAnimationFrame);
+ const uploads=new Set();
+ scene.traverse(o=>{if(o.material?.map)uploads.add(o.material.map)});
+ for(const map of uploads){renderer.initTexture(map);await nextFrame()}
+ await renderer.compileAsync(scene,camera);
+ renderer.render(scene,camera);renderer.clear(); // warm-up draw, wiped before the browser can show it
+ await nextFrame();await nextFrame();
+ warm=true;schedule();
 }
 async function init(){
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -327,3 +357,66 @@ const observer=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'0px 0px 80px 0px'});
 document.querySelectorAll('article,#about').forEach(el=>observer.observe(el));
+
+
+// Reveal and parallax for everything below the gallery.
+(()=>{
+ if(motion.matches||!('IntersectionObserver' in window))return; // content simply stays visible
+ const seen=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){e.target.classList.add('on');seen.unobserve(e.target)}
+ },{rootMargin:'0px 0px -40px 0px'});
+ function reveal(selector,kind='rv'){
+  document.querySelectorAll(selector).forEach(el=>{
+   el.style.setProperty('--i',[...el.parentElement.children].indexOf(el));
+   el.classList.add(kind);seen.observe(el);
+  });
+ }
+ reveal('.heading > *');
+ reveal('article > div:last-child > *');
+ reveal('.shots','rv-shot');
+ reveal('.signature','rv-shot');
+ reveal('#about > div:last-child > *');
+ reveal('.contact-copy > *');
+ reveal('.contact-actions');
+
+ // Parallax: each layer drifts a little as its block crosses the screen.
+ const layers=document.querySelectorAll('.shots, .signature, footer');
+ let queued=false;
+ function drift(){
+  queued=false;
+  for(const el of layers){
+   const box=el.getBoundingClientRect();
+   if(box.bottom<-100||box.top>innerHeight+100)continue;
+   const p=Math.max(-1,Math.min(1,(box.top+box.height/2-innerHeight/2)/(innerHeight/2+box.height/2)));
+   el.style.setProperty('--p',p.toFixed(4));
+  }
+ }
+ const queue=()=>{if(!queued){queued=true;requestAnimationFrame(drift)}};
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);queue();
+})();
+
+// Small drop-down menu on phones.
+(()=>{
+ const button=$('menu'),header=document.querySelector('header');
+ function set(open){
+  header.classList.toggle('open',open);
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'Close':'Menu';
+ }
+ button.onclick=()=>set(!header.classList.contains('open'));
+ $('nav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('open')){set(false);button.focus()}});
+ matchMedia('(max-width: 600px)').addEventListener('change',()=>set(false));
+ // Touching anywhere outside the box closes it straight away. pointerdown is used because
+ // iPhones do not send click events for taps on plain parts of the page.
+ let swallowUntil=0;
+ addEventListener('pointerdown',e=>{
+  swallowUntil=0;
+  if(header.classList.contains('open')&&!e.target.closest('#nav, #menu')){set(false);swallowUntil=performance.now()+700}
+ },true);
+ // The same tap must not also press whatever is underneath.
+ addEventListener('click',e=>{
+  if(performance.now()<swallowUntil){e.preventDefault();e.stopPropagation();swallowUntil=0}
+ },true);
+ addEventListener('scroll',()=>{if(header.classList.contains('open'))set(false)},{passive:true});
+})();
