@@ -179,7 +179,7 @@ nav {
 }
 
 #intro em {
-    font-family: Georgia, serif
+    font-family: Georgia, serif;
 }
 
 #intro .tagline {
@@ -2377,7 +2377,7 @@ body.lite #view::before {
     font: inherit;
     font-style: normal;
     letter-spacing: inherit;
-    color: #c0693a
+    color: #c0693a;
 }
 
 /* ---- Side texts: "Now" and "Next" ---- */
