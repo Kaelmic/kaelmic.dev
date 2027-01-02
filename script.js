@@ -294,7 +294,7 @@ async function gallery(){
    $('glow').style.opacity=glow;
    $('intro').style.opacity=info;$('sides').style.opacity=info;
    $('intro').style.scale=.94+.06*info;
-   $('bar').style.opacity=info;$('bar').hidden=p>.09;
+   $('bar').style.opacity=info;$('bar').style.visibility=p>.09?'hidden':'';
    $('detail').hidden=p<.41;
    $('detail').style.opacity=smooth((p-.41)/.065);
    if(Math.round(tour)!==selected)caption(Math.round(tour));
@@ -336,11 +336,21 @@ async function gallery(){
  await nextFrame();await nextFrame();
  warm=true;schedule();
 }
+// Phones get a still hero: the 3D gallery files are never downloaded there.
+const phone=matchMedia('(max-width: 600px), (orientation: landscape) and (max-height: 520px)').matches;
+function load(src){
+ return new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');tag.src=src;tag.onload=resolve;tag.onerror=reject;
+  document.body.append(tag);
+ });
+}
 async function init(){
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ await load('previews.js');await load('three.js');
  await gallery();
 }
-init().catch(error=>{
+if(phone){$('boot').hidden=true;document.body.classList.add('lite','ready')}
+else init().catch(error=>{
  $('boot').hidden=true;document.body.classList.add('fallback','ready');
  console.warn('Static gallery enabled',error);
  $('journey').style.height='100svh';$('pause').hidden=true;

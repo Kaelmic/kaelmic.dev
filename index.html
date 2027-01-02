@@ -30,7 +30,8 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://dev.jdelmero.com/","name":"Michael Jerome | Developer Portfolio, Malta","mainEntity":{"@type":"Person","name":"Michael Jerome","alternateName":"Michael Jerome Alcalde","url":"https://dev.jdelmero.com/","jobTitle":"Technical Support Officer","address":{"@type":"PostalAddress","addressCountry":"MT"},"knowsAbout":["HTML","CSS","JavaScript","SQL","Supabase"],"sameAs":["https://github.com/Kaelmic"]}}</script>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 </head>
 <body id="top">
 <header>
@@ -47,14 +48,19 @@
   <div id="intro">
   <h1>I'm <em>Michael.</em></h1>
   <p class="tagline">THINK / CODE / BUILD</p>
+  <p class="lite-line">Technical Support Officer looking for my first junior developer role.</p>
+  <div class="lite-cta"><a href="#work">View work</a><a href="https://dev.jdelmero.com/assets/cv/Michael%20Jerome%20Alcalde%20CV.pdf" download>Download CV</a></div>
   </div>
 
-  <div id="sides"><p>Technical Support Officer <br>based in Malta.</p><p>Looking for my first <br>junior developer role.</p></div>
+  <div id="sides">
+   <p><small>Now</small><strong>Technical <br>Support Officer</strong><span>Healthcare apps · SQL · Testing</span></p>
+   <p><small>Next</small><strong>Junior <br>Developer</strong><span>Looking for my first role</span></p>
+  </div>
   <div id="detail" hidden>
    <div class="caption"><h2 id="name"></h2><p id="blurb"></p><a id="open">View project</a></div>
    <div class="controls"><button id="prev" aria-label="Previous project">Prev</button><button id="next" aria-label="Next project">Next</button></div>
   </div>
-  <div id="bar"><small>Michael Jerome</small><button id="enter">Enter gallery</button><button id="pause">Ⅱ &nbsp; Pause</button></div>
+  <div id="bar"><img class="logo" src="images/logo.svg" alt="Michael Jerome" width="46" height="45"><button id="enter">Enter gallery</button><button id="pause">Ⅱ &nbsp; Pause</button></div>
  </div>
 </section>
 
@@ -89,7 +95,7 @@
  <section id="about">
   <div class="signature" aria-hidden="true">
    <svg viewBox="-260 -200 520 400" fill="none">
-   <defs><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#ffbb90"/><stop offset=".5" stop-color="#b35c3e"/><stop offset="1" stop-color="#ffc89b"/></linearGradient></defs>
+   <defs><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#d98a5c"/><stop offset=".5" stop-color="#b35c3e"/><stop offset="1" stop-color="#e0a074"/></linearGradient></defs>
    <g stroke="url(#copper)" stroke-width=".9"><ellipse rx="207" ry="88.0" opacity="0.4" transform="rotate(-48.0)"/><ellipse rx="207" ry="89.35" opacity="0.41700000000000004" transform="rotate(-45.1)"/><ellipse rx="207" ry="90.7" opacity="0.43400000000000005" transform="rotate(-42.2)"/><ellipse rx="207" ry="92.05" opacity="0.451" transform="rotate(-39.3)"/><ellipse rx="207" ry="93.4" opacity="0.468" transform="rotate(-36.4)"/><ellipse rx="207" ry="94.75" opacity="0.48500000000000004" transform="rotate(-33.5)"/><ellipse rx="207" ry="96.1" opacity="0.502" transform="rotate(-30.6)"/><ellipse rx="207" ry="97.45" opacity="0.519" transform="rotate(-27.7)"/><ellipse rx="207" ry="98.8" opacity="0.536" transform="rotate(-24.8)"/><ellipse rx="207" ry="100.15" opacity="0.553" transform="rotate(-21.900000000000002)"/><ellipse rx="207" ry="101.5" opacity="0.5700000000000001" transform="rotate(-19.0)"/><ellipse rx="207" ry="102.85" opacity="0.587" transform="rotate(-16.1)"/><ellipse rx="207" ry="104.2" opacity="0.6040000000000001" transform="rotate(-13.200000000000003)"/><ellipse rx="207" ry="105.55" opacity="0.621" transform="rotate(-10.300000000000004)"/><ellipse rx="207" ry="106.9" opacity="0.638" transform="rotate(-7.399999999999999)"/><ellipse rx="207" ry="108.25" opacity="0.655" transform="rotate(-4.5)"/><ellipse rx="207" ry="109.6" opacity="0.672" transform="rotate(-1.6000000000000014)"/><ellipse rx="207" ry="110.95" opacity="0.6890000000000001" transform="rotate(1.2999999999999972)"/><ellipse rx="207" ry="112.3" opacity="0.7060000000000001" transform="rotate(4.199999999999996)"/><ellipse rx="207" ry="113.65" opacity="0.7230000000000001" transform="rotate(7.100000000000001)"/><ellipse rx="207" ry="115.0" opacity="0.74" transform="rotate(10.0)"/><ellipse rx="207" ry="116.35" opacity="0.7570000000000001" transform="rotate(12.899999999999999)"/><ellipse rx="207" ry="117.7" opacity="0.774" transform="rotate(15.799999999999997)"/><ellipse rx="207" ry="119.05" opacity="0.791" transform="rotate(18.700000000000003)"/><ellipse rx="207" ry="120.4" opacity="0.808" transform="rotate(21.599999999999994)"/><ellipse rx="207" ry="121.75" opacity="0.8250000000000001" transform="rotate(24.5)"/></g></svg>
    <strong>mj<span>.dev</span></strong>
   </div>
@@ -108,7 +114,5 @@
   <div class="contact-actions"><button type="button" id="copy" aria-describedby="feedback" aria-live="polite" aria-atomic="true"><span id="address">kaelmic.dev@gmail.com</span><span id="confirmation" aria-hidden="true">Copied</span></button><small id="feedback">Click email to copy</small><a href="#top">Back to top</a></div></footer>
 </main>
 <dialog aria-label="Project preview"><button aria-label="Close preview">×</button><img alt=""></dialog>
-<script src="previews.js"></script>
-<script src="three.js"></script>
 <script src="script.js"></script>
 </body></html>
